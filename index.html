@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Every Noise at Once - Tribute</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <header id="header">
+            <h1 id="title">Every Noise at Once</h1>
+            <p id="subtitle">
+                a tribute to <a href="https://en.wikipedia.org/wiki/Every_Noise_at_Once" target="_blank">Glenn McDonald's work</a>
+                &mdash; <span id="genre-count"></span> genres
+            </p>
+            <div id="controls">
+                <input type="text" id="search" placeholder="search genres..." autocomplete="off">
+                <div id="axis-labels">
+                    <span class="axis-hint">&larr; dense / atmospheric</span>
+                    <span class="axis-hint">spiky / bouncy &rarr;</span>
+                    <span class="axis-hint sep">&vert;</span>
+                    <span class="axis-hint">&uarr; mechanical / electric</span>
+                    <span class="axis-hint">organic / acoustic &darr;</span>
+                </div>
+            </div>
+        </header>
+
+        <div id="map-container">
+            <canvas id="genre-canvas"></canvas>
+            <div id="tooltip" class="hidden"></div>
+        </div>
+
+        <!-- Genre detail panel (sub-map) -->
+        <div id="genre-panel" class="hidden">
+            <div id="panel-header">
+                <button id="panel-back">&larr; back to map</button>
+                <h2 id="panel-title"></h2>
+                <p id="panel-description"></p>
+            </div>
+            <div id="panel-content">
+                <div id="related-genres">
+                    <h3>Related Genres</h3>
+                    <div id="related-list"></div>
+                </div>
+                <div id="genre-artists">
+                    <h3>Artists</h3>
+                    <div id="artist-list"></div>
+                    <div id="artist-loading" class="hidden">Loading artists from MusicBrainz...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/genremap.js"></script>
+    <script src="js/genredetail.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
